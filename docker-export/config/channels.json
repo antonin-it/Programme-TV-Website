@@ -1,0 +1,22 @@
+{
+  "TF1.fr": {
+    "name": "TF1",
+    "priority": ["Telerama", "Orange", "MyCanal", "Bouygues"]
+  },
+  "France2.fr": {
+    "name": "France 2",
+    "priority": ["Telerama", "Orange", "MyCanal", "Bouygues"]
+  },
+  "France3.fr": {
+    "name": "France 3",
+    "priority": ["Telerama", "Orange", "MyCanal", "Bouygues"]
+  },
+  "M6.fr": {
+    "name": "M6",
+    "priority": ["Telerama", "Orange", "MyCanal", "Bouygues"]
+  },
+  "Arte.fr": {
+    "name": "Arte",
+    "priority": ["Telerama", "Orange", "MyCanal", "Bouygues"]
+  }
+}

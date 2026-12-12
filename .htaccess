@@ -1,0 +1,50 @@
+# ==============================================================================
+# Protection du dossier /var/www/ptv
+# ==============================================================================
+
+# 1. Désactiver le listage des répertoires et le MultiViews
+Options -Indexes -MultiViews
+ServerSignature Off
+
+# 2. Bloquer l'accès direct aux fichiers et dossiers cachés (.htaccess, .cache, .git, .env, etc.)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+</IfModule>
+
+# 3. Bloquer l'accès direct aux fichiers de configuration, internes, logs, sauvegardes et données brutes
+<FilesMatch "^(config\.php|bootstrap\.php)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<FilesMatch "\.(json|xml|gz|zip|log|ini|env|bak|lock|sh|sql|md|tmp)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# 4. Ne jamais exposer les erreurs PHP en production
+<IfModule mod_php.c>
+    php_flag display_errors Off
+    php_flag display_startup_errors Off
+    php_flag expose_php Off
+</IfModule>
+
+# 5. En-têtes de sécurité HTTP
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    Header always unset X-Powered-By
+</IfModule>
